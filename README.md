@@ -1,7 +1,9 @@
-## xmlwriter
-[![Build Status](https://travis-ci.org/RazrFalcon/xmlwriter.svg?branch=master)](https://travis-ci.org/RazrFalcon/xmlwriter)
-[![Crates.io](https://img.shields.io/crates/v/xmlwriter.svg)](https://crates.io/crates/xmlwriter)
-[![Documentation](https://docs.rs/xmlwriter/badge.svg)](https://docs.rs/xmlwriter)
+This is a fork of the [xmlwriter](https://crates.io/crates/xmlwriter) crate. The git repository is located at https://github.com/RazrFalcon/xmlwriter.
+
+## ai-xmlwriter
+[![Build Status](https://travis-ci.org/atom-planet-embrace/ai-xmlwriter.svg?branch=master)](https://travis-ci.org/atom-planet-embrace/ai-xmlwriter)
+[![Crates.io](https://img.shields.io/crates/v/ai-xmlwriter.svg)](https://crates.io/crates/ai-xmlwriter)
+[![Documentation](https://docs.rs/ai-xmlwriter/badge.svg)](https://docs.rs/ai-xmlwriter)
 
 A simple, streaming, partially-validating XML writer that writes XML data into an internal buffer.
 
@@ -14,7 +16,7 @@ A simple, streaming, partially-validating XML writer that writes XML data into a
 ### Example
 
 ```rust
-use xmlwriter::*;
+use ai_xmlwriter::*;
 
 let opt = Options {
     use_single_quote: true,

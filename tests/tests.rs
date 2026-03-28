@@ -1,5 +1,5 @@
 use std::str;
-use xmlwriter::{XmlWriter, Options};
+use ai_xmlwriter::{XmlWriter, Options};
 
 #[derive(Clone, Copy, PartialEq)]
 struct TStr<'a>(pub &'a str);
@@ -487,7 +487,7 @@ fn write_preserve_text_02() {
 #[test]
 fn attrs_indent_01() {
     let opt = Options {
-        attributes_indent: xmlwriter::Indent::Spaces(2),
+        attributes_indent: ai_xmlwriter::Indent::Spaces(2),
         .. Options::default()
     };
 

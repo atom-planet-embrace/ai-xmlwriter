@@ -10,7 +10,7 @@ A simple, streaming, partially-validating XML writer that writes XML data into a
 ## Example
 
 ```rust
-use xmlwriter::*;
+use ai_xmlwriter::*;
 
 let opt = Options {
     use_single_quote: true,
@@ -39,7 +39,7 @@ assert_eq!(w.end_document(),
 
 #![no_std]
 
-#![doc(html_root_url = "https://docs.rs/xmlwriter/0.1.0")]
+#![doc(html_root_url = "https://docs.rs/ai-xmlwriter/0.1.0")]
 
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
@@ -303,7 +303,7 @@ impl XmlWriter {
     /// # Example
     ///
     /// ```
-    /// use xmlwriter::*;
+    /// use ai_xmlwriter::*;
     ///
     /// let mut w = XmlWriter::new(Options::default());
     /// w.start_element("svg");
@@ -327,7 +327,7 @@ impl XmlWriter {
     /// # Example
     ///
     /// ```
-    /// use xmlwriter::*;
+    /// use ai_xmlwriter::*;
     ///
     /// let mut w = XmlWriter::new(Options::default());
     /// w.start_element("rect");
@@ -362,7 +362,7 @@ impl XmlWriter {
     /// # Example
     ///
     /// ```
-    /// use xmlwriter::*;
+    /// use ai_xmlwriter::*;
     ///
     /// let mut w = XmlWriter::new(Options::default());
     /// w.start_element("path");
@@ -429,7 +429,7 @@ impl XmlWriter {
     /// # Example
     ///
     /// ```
-    /// use xmlwriter::*;
+    /// use ai_xmlwriter::*;
     ///
     /// let mut w = XmlWriter::new(Options::default());
     /// w.start_element("html");
@@ -536,7 +536,7 @@ impl XmlWriter {
     /// # Example
     ///
     /// ```
-    /// use xmlwriter::*;
+    /// use ai_xmlwriter::*;
     ///
     /// let mut w = XmlWriter::new(Options::default());
     /// w.start_element("svg");
