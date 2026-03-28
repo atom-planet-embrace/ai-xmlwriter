@@ -37,17 +37,30 @@ assert_eq!(w.end_document(),
 ```
 */
 
+#![no_std]
+
 #![doc(html_root_url = "https://docs.rs/xmlwriter/0.1.0")]
 
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 #![warn(missing_copy_implementations)]
 
+extern crate alloc;
 
-use std::fmt::{self, Display};
-use std::io::Write;
-use std::ops::Range;
+use alloc::string::String;
+use alloc::vec::Vec;
+use core::fmt::{self, Display};
+use core::ops::Range;
 
+
+struct FmtWriter<'a>(&'a mut Vec<u8>);
+
+impl<'a> fmt::Write for FmtWriter<'a> {
+    fn write_str(&mut self, s: &str) -> fmt::Result {
+        self.0.extend_from_slice(s.as_bytes());
+        Ok(())
+    }
+}
 
 /// An XML node indention.
 #[derive(Clone, Copy, PartialEq, Debug)]
@@ -236,7 +249,7 @@ impl XmlWriter {
 
         // <!--text-->
         self.push_str("<!--");
-        self.buf.write_fmt(fmt).unwrap(); // TODO: check content
+        fmt::Write::write_fmt(&mut FmtWriter(&mut self.buf), fmt).unwrap(); // TODO: check content
         self.push_str("-->");
 
         if self.state == State::Attributes {
@@ -329,7 +342,7 @@ impl XmlWriter {
 
         self.write_attribute_prefix(name);
         let start = self.buf.len();
-        self.buf.write_fmt(fmt).unwrap();
+        fmt::Write::write_fmt(&mut FmtWriter(&mut self.buf), fmt).unwrap();
         self.escape_attribute_value(start);
         self.write_quote();
     }
@@ -472,7 +485,7 @@ impl XmlWriter {
         self.write_node_indent();
 
         let start = self.buf.len();
-        self.buf.write_fmt(fmt).unwrap();
+        fmt::Write::write_fmt(&mut FmtWriter(&mut self.buf), fmt).unwrap();
         self.escape_text(start);
 
         if self.state == State::Attributes {
